@@ -24,4 +24,6 @@ Apply the schema in `supabase/migrations/202612120001_proxibase_core.sql` to the
 
 ## Supabase connection status
 
-The existing Supabase project `proxicore-point` was restored, but its database/API services were unhealthy and the database endpoint rejected connections during this setup. The schema migration is included here but could not be applied remotely. Until the project database is healthy and the migration is applied, the app will show demo data and live fleet sign-in/data operations will not be available.
+The existing Supabase project `proxicore-point` was restored. The `proxibase_core` migration was accepted by Supabase and creates the operations schema; email/password auth is enabled, public sign-up is disabled, and redirect URLs are configured for the intended Pages URL and local development. RLS allows operational access only to authenticated team accounts. The browser app can display live fleet rows and GPS points and add a vehicle once a team account signs in.
+
+During setup, Supabase reported the database as healthy but its direct SQL query and Auth/REST health checks were still intermittently unavailable. If the app cannot sign in or load fleet records, check project health in Supabase and retry after Auth/REST recover. Invite team accounts from Supabase Auth; public registration is disabled.
