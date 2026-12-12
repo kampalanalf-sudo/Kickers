@@ -5,8 +5,8 @@ create extension if not exists pgcrypto;
 create table if not exists public.branches (
   id uuid primary key default gen_random_uuid(),
   name text not null unique,
-  city text not null default 'Nairobi',
-  country text not null default 'KE',
+  city text not null default 'Kampala',
+  country text not null default 'UG',
   created_at timestamptz not null default now()
 );
 

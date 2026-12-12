@@ -1,6 +1,6 @@
 # ProxiBase ERP
 
-A React/Vite electric-mobility operations dashboard for fleet, rider, tracker, trip, and maintenance workflows.
+A Kampala-focused electric-mobility operations dashboard for fleet, riders, trackers, trips, and maintenance.
 
 ## Run locally
 
@@ -9,21 +9,20 @@ npm ci
 npm run dev
 ```
 
-Without Supabase environment values, the dashboard runs with clearly marked demo data. To connect a local instance, create `.env.local` (never commit it) with:
+Dark mode is the default. Use the sun/moon control in the top bar to switch themes; the preference is saved in the browser. Without Supabase environment values, the dashboard uses clearly marked Kampala demo data. For a live local connection, create `.env.local` (never commit it) with:
 
 ```sh
 VITE_SUPABASE_URL=https://<project-ref>.supabase.co
 VITE_SUPABASE_ANON_KEY=<publishable-key>
 ```
 
-Apply the schema in `supabase/migrations/202612120001_proxibase_core.sql` to the target Supabase project. The migration creates branches, riders, EV fleet, trackers, trips, maintenance orders, and tracker telemetry, with row-level security requiring an authenticated Supabase user. Add team accounts from Supabase Auth; the app uses email/password sign-in and does not provide public registration. The publishable key is intended for browser use; never use a service-role/secret key in the frontend.
+The schema is in `supabase/migrations/202612120001_proxibase_core.sql`. It creates branches, riders, EV fleet, trackers, trips, maintenance orders, and tracker telemetry with authenticated-only row-level security. Team accounts are invited through Supabase Auth; public sign-up is disabled. Never place a Supabase service-role/secret key in the browser.
 
-## GitHub Pages
+## Deployments
 
-`.github/workflows/deploy-pages.yml` builds and deploys this Vite app from `arena/54554346-kickers`. It sets the Pages base path to `/Kickers/` and uses the ProxiBase Supabase project URL and publishable client key (overridable with repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`). Enable **Settings → Pages → Build and deployment → GitHub Actions** in the repository if it is not already enabled.
+- **Vercel:** Vite build command `npm run build`; output directory `dist`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project environments.
+- **GitHub Pages:** `.github/workflows/deploy-pages.yml` builds the active branch and publishes to `/Kickers/`; it uses the Supabase project URL and public publishable key, overridable with repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
 
-## Supabase connection status
+## Supabase
 
-The existing Supabase project `proxicore-point` was restored. The `proxibase_core` migration was accepted by Supabase and creates the operations schema; email/password auth is enabled, public sign-up is disabled, and redirect URLs are configured for the intended Pages URL and local development. RLS allows operational access only to authenticated team accounts. The browser app can display live fleet rows and GPS points and add a vehicle once a team account signs in.
-
-During setup, Supabase reported the database as healthy but its direct SQL query and Auth/REST health checks were still intermittently unavailable. If the app cannot sign in or load fleet records, check project health in Supabase and retry after Auth/REST recover. Invite team accounts from Supabase Auth; public registration is disabled.
+The `proxicore-point` Supabase project is healthy. ProxiBase tables have been applied and verified with RLS enabled; branch defaults are Kampala, UG. Auth email/password is enabled, public registration is disabled, and redirect URLs include the GitHub Pages deployment and local development. The live fleet view reads vehicle/rider/branch data and plots GPS coordinates stored on fleet vehicle records; tracker events can be ingested into `tracker_events` by a device integration.
